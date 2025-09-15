@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Arcadia Digital — Websites, SEO & PPC for Small Businesses</title>
+  <meta name="description" content="Arcadia Digital builds modern SMB websites and runs social media, SEO, and PPC campaigns that convert visitors into customers." />
+  <meta name="keywords" content="web design, small business websites, SEO, PPC, social media management, digital advertising" />
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:title" content="Arcadia Digital — Websites, SEO & PPC for Small Businesses" />
+  <meta property="og:description" content="Modern websites. Measurable growth. Transparent pricing." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.example.com" />
+  <meta property="og:image" content="https://placehold.co/1200x630/png" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Schema.org JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "Arcadia Digital",
+    "url": "https://www.example.com",
+    "image": "https://placehold.co/1200x630/png",
+    "description": "Websites, SEO, PPC and social media for small businesses.",
+    "areaServed": "United States",
+    "sameAs": ["https://www.linkedin.com/company/example"],
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "US"
+    }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%230a0a0a'/><text x='50' y='58' font-size='54' text-anchor='middle' fill='%23fff' font-family='Arial'>A</text></svg>">
+
+  <style>
+    :root{
+      --bg: #0b0b12;          /* near-black blue */
+      --panel: #0f1020;       /* deep indigo */
+      --muted: #a9b0c2;
+      --text: #e6eaf2;
+      --brand-1: #7c5cff;     /* electric violet */
+      --brand-2: #00d2ff;     /* aqua */
+      --accent: linear-gradient(135deg, var(--brand-1), var(--brand-2));
+      --ring: rgba(124,92,255,.35);
+      --success: #14b8a6;
+      --warn: #f59e0b;
+      --error: #ef4444;
+      --radius: 20px;
+      --shadow: 0 10px 25px rgba(0,0,0,.35), 0 2px 6px rgba(0,0,0,.2);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body{
+      margin:0; font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      color: var(--text); background: radial-gradient(1200px 800px at 20% -10%, rgba(124,92,255,.25), transparent 60%),
+                          radial-gradient(1000px 600px at 120% 10%, rgba(0,210,255,.18), transparent 50%),
+                          var(--bg);
+      line-height: 1.6;
+    }
+
+    /* Layout */
+    .container{ max-width:1200px; margin:0 auto; padding: 0 24px; }
+    .grid{ display:grid; gap:24px; }
+    .grid-2{ grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .grid-3{ grid-template-columns: repeat(3, minmax(0,1fr)); }
+    @media (max-width: 900px){ .grid-2, .grid-3{ grid-template-columns: 1fr; } }
+
+    /* Buttons */
+    .btn{ display:inline-flex; align-items:center; gap:.5rem; padding:14px 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,.1); text-decoration:none; color:var(--text); backdrop-filter: blur(4px); }
+    .btn:hover{ transform: translateY(-1px); }
+    .btn-primary{ background: var(--accent); color:#0a0a0a; font-weight: 700; box-shadow: var(--shadow); border:none; }
+    .btn-ghost{ background: rgba(255,255,255,.06); }
+
+    /* Header */
+    .skip { position:absolute; left:-9999px; }
+    .skip:focus { left:12px; top:12px; background:#fff; color:#000; padding:8px 12px; border-radius:8px; }
+
+    header{ position:sticky; top:0; backdrop-filter: blur(10px); background: rgba(10,10,20,.35); border-bottom: 1px solid rgba(255,255,255,.06); z-index:50; }
+    .nav{ display:flex; align-items:center; justify-content:space-between; padding:14px 0; }
+    .brand{ display:flex; align-items:center; gap:12px; text-decoration:none; color:var(--text); font-weight:800; letter-spacing:.2px; }
+    .logo{ width:36px; height:36px; border-radius:12px; background: var(--accent); display:grid; place-items:center; color:#0a0a0a; font-weight:900; }
+    nav a{ color: var(--muted); text-decoration:none; margin: 0 10px; }
+    nav a:hover{ color: var(--text); }
+    .menu{ display:flex; align-items:center; gap:10px; }
+    .mobile-toggle{ display:none; }
+    @media (max-width: 800px){
+      nav{ display:none; }
+      .mobile-toggle{ display:inline-flex; }
+      .mobile-panel{ display:none; position:absolute; top:64px; left:0; right:0; background: rgba(15,16,32,.9); border-bottom:1px solid rgba(255,255,255,.06); }
+      .mobile-panel a{ display:block; padding:16px 24px; color:var(--muted); text-decoration:none; border-top:1px solid rgba(255,255,255,.04); }
+      .mobile-panel a:hover{ background: rgba(255,255,255,.04); color:var(--text); }
+      .mobile-panel.show{ display:block; }
+    }
+
+    /* Hero */
+    .hero{ padding: 72px 0 48px; }
+    .hero h1{ font-size: clamp(36px, 6vw, 64px); line-height:1.05; margin: 0 0 16px; letter-spacing:-.02em; }
+    .hero p{ font-size: clamp(16px, 2.2vw, 20px); color: var(--muted); margin: 0 0 24px; }
+    .hero-card{
+      background: radial-gradient(800px 400px at 80% -10%, rgba(0,210,255,.18), transparent 60%),
+                  radial-gradient(500px 300px at -20% 20%, rgba(124,92,255,.25), transparent 50%),
+                  var(--panel);
+      border: 1px solid rgba(255,255,255,.08); border-radius: var(--radius); box-shadow: var(--shadow);
+      padding: 28px; position: relative; overflow:hidden;
+    }
+    .glow{ position:absolute; inset:-1px; background: radial-gradient(500px 300px at 10% 0%, rgba(124,92,255,.25), transparent 60%), radial-gradient(600px 300px at 120% 10%, rgba(0,210,255,.18), transparent 40%); pointer-events:none; filter: blur(24px); opacity:.6; }
+
+    .badge{ display:inline-flex; align-items:center; gap:8px; padding:8px 12px; background: rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.08); border-radius:999px; color: var(--muted); font-size:14px; }
+    .badge svg{ width:18px; height:18px; }
+
+    /* Cards */
+    .card{ background: rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.08); border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow); }
+    .card h3{ margin:0 0 6px; font-size: 20px; }
+    .card p{ margin:0; color: var(--muted); }
+
+    /* Section headers */
+    section{ padding: 64px 0; }
+    .section-header{ display:flex; align-items:end; justify-content:space-between; margin-bottom: 24px; }
+    .section-header h2{ margin:0; font-size: clamp(26px, 4.4vw, 38px); }
+    .section-header p{ margin:0; color: var(--muted); max-width: 640px; }
+
+    /* Services */
+    .service-icon{ width: 28px; height: 28px; background: var(--accent); border-radius:10px; display:grid; place-items:center; color:#0a0a0a; font-weight:900; }
+
+    /* Showcase */
+    .showcase{ display:grid; gap: 16px; grid-template-columns: repeat(12, 1fr); }
+    .shot{ grid-column: span 6; background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02)); border:1px solid rgba(255,255,255,.08); border-radius: 16px; overflow: hidden; }
+    .shot img{ width:100%; display:block; }
+    .shot.small{ grid-column: span 3; }
+    @media (max-width: 900px){ .shot{ grid-column: 1 / -1; } }
+
+    /* Pricing */
+    .price{ background: var(--panel); border:1px solid rgba(255,255,255,.08); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow); display:flex; flex-direction:column; }
+    .price strong{ font-size: 36px; }
+    .price ul{ list-style:none; padding:0; margin: 12px 0 0; }
+    .price li{ display:flex; align-items:center; gap:10px; padding:8px 0; color: var(--muted); }
+    .check{ width:18px; height:18px; border-radius:50%; background: var(--accent); display:inline-block; }
+
+    /* Testimonials */
+    .quote{ background: rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.08); border-radius: 16px; padding: 18px; }
+    .quote p{ margin:0 0 10px; }
+    .avatar{ width:36px; height:36px; border-radius:50%; background: linear-gradient(135deg, #111, #333); display:inline-block; }
+
+    /* CTA */
+    .cta{ background: linear-gradient(135deg, rgba(124,92,255,.25), rgba(0,210,255,.18)); border:1px solid rgba(255,255,255,.1); border-radius: var(--radius); padding: 28px; box-shadow: var(--shadow); }
+
+    /* Form */
+    form{ display:grid; gap:12px; }
+    .field{ display:grid; gap:6px; }
+    input, textarea, select{ background: rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.1); color: var(--text); padding: 12px 14px; border-radius: 12px; outline:none; }
+    input:focus, textarea:focus, select:focus{ border-color: var(--brand-1); box-shadow: 0 0 0 6px var(--ring); }
+    textarea{ min-height: 120px; resize: vertical; }
+    .disclaimer{ color: var(--muted); font-size: 13px; }
+
+    footer{ padding: 48px 0; color: var(--muted); border-top: 1px solid rgba(255,255,255,.06); margin-top: 48px; }
+
+    /* Animations */
+    .reveal{ opacity:0; transform: translateY(10px); transition: .6s ease; }
+    .reveal.show{ opacity:1; transform:none; }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#">
+        <span class="logo">A</span>
+        <span>Arcadia Digital</span>
+      </a>
+      <nav aria-label="Primary">
+        <a href="#services">Services</a>
+        <a href="#work">Work</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="btn btn-primary" href="#contact" aria-label="Get proposal">Get a Proposal</a>
+      <button class="btn btn-ghost mobile-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+    </div>
+    <div class="mobile-panel" id="mobilePanel" aria-label="Mobile Navigation">
+      <a href="#services">Services</a>
+      <a href="#work">Work</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero container">
+      <div class="grid grid-2 hero-card">
+        <div>
+          <span class="badge"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 3v18M3 12h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Growth for small businesses</span>
+          <h1>Websites, SEO & PPC that turn clicks into customers.</h1>
+          <p>We build high‑performing websites and run search + social campaigns with clear reporting. No jargon. No lock‑in. Just measurable results.</p>
+          <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:10px;">
+            <a class="btn btn-primary" href="#contact">Start my project</a>
+            <a class="btn btn-ghost" href="#work">See our work</a>
+          </div>
+        </div>
+        <div>
+          <div class="card" style="height:100%; display:grid; place-items:center; text-align:center; position:relative; overflow:hidden;">
+            <div class="glow" aria-hidden="true"></div>
+            <svg viewBox="0 0 400 240" width="100%" height="auto" role="img" aria-label="Animated dashboard graphic">
+              <defs>
+                <linearGradient id="g" x1="0" x2="1">
+                  <stop offset="0%" stop-color="#7c5cff"/>
+                  <stop offset="100%" stop-color="#00d2ff"/>
+                </linearGradient>
+              </defs>
+              <rect x="12" y="20" width="376" height="200" rx="14" fill="#101225" stroke="rgba(255,255,255,.08)"/>
+              <rect x="26" y="36" width="120" height="20" rx="8" fill="url(#g)"/>
+              <rect x="26" y="66" width="80" height="10" rx="6" fill="rgba(255,255,255,.15)"/>
+              <rect x="26" y="86" width="64" height="10" rx="6" fill="rgba(255,255,255,.1)"/>
+              <rect x="26" y="106" width="96" height="10" rx="6" fill="rgba(255,255,255,.1)"/>
+              <polyline points="150,170 200,150 250,160 300,120 350,140" fill="none" stroke="url(#g)" stroke-width="4"/>
+              <circle cx="150" cy="170" r="4" fill="#7c5cff"/>
+              <circle cx="300" cy="120" r="4" fill="#00d2ff"/>
+            </svg>
+            <p style="color:var(--muted); margin-top:8px">Live dashboards, CRM & call tracking integrations available.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" class="container reveal">
+      <div class="section-header">
+        <h2>Services</h2>
+        <p>Pick a starting point or mix‑and‑match. Every plan includes strategy, build, and training so you own your data and can grow with confidence.</p>
+      </div>
+      <div class="grid grid-3">
+        <div class="card">
+          <div class="service-icon">W</div>
+          <h3>Websites</h3>
+          <p>Fast, mobile‑first sites with clear calls‑to‑action. Includes copywriting, basic SEO, analytics and lead capture.</p>
+        </div>
+        <div class="card">
+          <div class="service-icon">S</div>
+          <h3>SEO</h3>
+          <p>Technical tune‑ups, local SEO, and content that ranks. We audit, implement, and report progress monthly.</p>
+        </div>
+        <div class="card">
+          <div class="service-icon">P</div>
+          <h3>PPC & Social</h3>
+          <p>ROI‑driven Google Ads, Meta & TikTok campaigns. Creative testing + landing pages to boost conversions.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORK -->
+    <section id="work" class="container reveal">
+      <div class="section-header">
+        <h2>Recent Work</h2>
+        <p>Real results for real small businesses. Here are a few snapshots—full case studies on request.</p>
+      </div>
+      <div class="showcase">
+        <a class="shot" href="#" aria-label="Project 1">
+          <img src="https://placehold.co/800x520/png" alt="Restaurant website redesign mockup" />
+        </a>
+        <a class="shot" href="#" aria-label="Project 2">
+          <img src="https://placehold.co/800x520/png" alt="Home services lead gen landing page" />
+        </a>
+        <a class="shot small" href="#" aria-label="Project 3">
+          <img src="https://placehold.co/600x600/png" alt="Local SEO dashboard" />
+        </a>
+        <a class="shot small" href="#" aria-label="Project 4">
+          <img src="https://placehold.co/600x600/png" alt="Ecommerce product ads" />
+        </a>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section id="pricing" class="container reveal">
+      <div class="section-header">
+        <h2>Simple, transparent pricing</h2>
+        <p>Start small and scale up. Cancel anytime. No long‑term contracts.</p>
+      </div>
+      <div class="grid grid-3">
+        <div class="price">
+          <h3>Launch</h3>
+          <p>Perfect for getting online fast.</p>
+          <strong>$1,500</strong>
+          <ul>
+            <li><span class="check"></span> 1‑5 page website</li>
+            <li><span class="check"></span> Basic SEO setup</li>
+            <li><span class="check"></span> Lead form + email</li>
+            <li><span class="check"></span> Analytics & training</li>
+          </ul>
+          <a class="btn btn-primary" href="#contact" style="margin-top:auto;">Get started</a>
+        </div>
+        <div class="price" style="outline:2px solid rgba(124,92,255,.5)">
+          <h3>Grow</h3>
+          <p>Increase traffic & conversions.</p>
+          <strong>$2,500/mo</strong>
+          <ul>
+            <li><span class="check"></span> SEO + content</li>
+            <li><span class="check"></span> Google & Meta ads</li>
+            <li><span class="check"></span> Landing page tests</li>
+            <li><span class="check"></span> Monthly reporting</li>
+          </ul>
+          <a class="btn btn-primary" href="#contact" style="margin-top:auto;">Book a call</a>
+        </div>
+        <div class="price">
+          <h3>Scale</h3>
+          <p>Multi‑location or ecommerce.</p>
+          <strong>Custom</strong>
+          <ul>
+            <li><span class="check"></span> CRM + call tracking</li>
+            <li><span class="check"></span> Creative production</li>
+            <li><span class="check"></span> Advanced analytics</li>
+            <li><span class="check"></span> BI dashboards</li>
+          </ul>
+          <a class="btn btn-primary" href="#contact" style="margin-top:auto;">Request proposal</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="container reveal">
+      <div class="section-header">
+        <h2>About Arcadia</h2>
+        <p>We’re a nimble team focused on outcomes. We pair clean design with clear messaging and data‑driven marketing so you can win locally and compete online.</p>
+      </div>
+      <div class="grid grid-3">
+        <div class="quote">
+          <p>“Arcadia redesigned our site and leads doubled in 60 days. Reporting is simple and honest.”</p>
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span class="avatar" aria-hidden="true"></span>
+            <div>
+              <strong>Jamie R.</strong>
+              <div style="color:var(--muted); font-size:13px">Restaurant Owner</div>
+            </div>
+          </div>
+        </div>
+        <div class="quote">
+          <p>“Smart PPC testing and a landing page that finally converts. Worth every penny.”</p>
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span class="avatar" aria-hidden="true"></span>
+            <div>
+              <strong>Mike T.</strong>
+              <div style="color:var(--muted); font-size:13px">HVAC Contractor</div>
+            </div>
+          </div>
+        </div>
+        <div class="quote">
+          <p>“They set up tracking and explained the numbers. We can see exactly what’s working.”</p>
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span class="avatar" aria-hidden="true"></span>
+            <div>
+              <strong>Sara P.</strong>
+              <div style="color:var(--muted); font-size:13px">Ecommerce Manager</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="container cta reveal">
+      <div class="grid grid-2">
+        <div>
+          <h2>Free 20‑minute strategy call</h2>
+          <p class="disclaimer">No pressure. We’ll review your goals, site, and competitive landscape, then outline quick wins and a roadmap.</p>
+        </div>
+        <div style="display:flex; align-items:center; justify-content:flex-end; gap:12px; flex-wrap:wrap;">
+          <a class="btn btn-primary" href="#contact">Book now</a>
+          <a class="btn btn-ghost" href="#pricing">View plans</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="container reveal">
+      <div class="section-header">
+        <h2>Contact</h2>
+        <p>Tell us about your business and we’ll send a tailored proposal.</p>
+      </div>
+      <form id="contactForm" action="https://formspree.io/f/your-id" method="POST" novalidate>
+        <div class="grid grid-3">
+          <div class="field">
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" placeholder="Jane Doe" required/>
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" placeholder="you@company.com" required/>
+          </div>
+          <div class="field">
+            <label for="phone">Phone (optional)</label>
+            <input id="phone" name="phone" type="tel" placeholder="(555) 555‑5555"/>
+          </div>
+        </div>
+        <div class="grid grid-2" style="margin-top:8px;">
+          <div class="field">
+            <label for="service">Interested in</label>
+            <select id="service" name="service">
+              <option>Website</option>
+              <option>SEO</option>
+              <option>PPC & Social</option>
+              <option>Bundle</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="budget">Monthly budget</label>
+            <select id="budget" name="budget">
+              <option>$1k–$2.5k</option>
+              <option>$2.5k–$5k</option>
+              <option>$5k–$10k</option>
+              <option>$10k+</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="message">What do you want to achieve?</label>
+          <textarea id="message" name="message" placeholder="E.g., more bookings, better conversion rate, rank for ‘plumber near me’…" required></textarea>
+        </div>
+        <label class="disclaimer"><input type="checkbox" id="consent" required/> I agree to be contacted about my request.</label>
+        <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
+          <button class="btn btn-primary" type="submit">Request proposal</button>
+          <span id="formStatus" class="disclaimer" role="status" aria-live="polite"></span>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+      <div style="display:flex; align-items:center; gap:12px;">
+        <span class="logo" aria-hidden="true">A</span>
+        <div>
+          <strong style="color:var(--text)">Arcadia Digital</strong>
+          <div>Websites • SEO • PPC & Social</div>
+        </div>
+      </div>
+      <div>
+        <a href="#" style="color:var(--muted); text-decoration:none; margin-right:10px">Privacy</a>
+        <a href="#" style="color:var(--muted); text-decoration:none">Terms</a>
+      </div>
+      <div class="disclaimer">© <span id="year"></span> Arcadia Digital. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile nav toggle
+    const toggle = document.querySelector('.mobile-toggle');
+    const panel = document.getElementById('mobilePanel');
+    toggle.addEventListener('click', () => {
+      const open = panel.classList.toggle('show');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+
+    // Reveal on scroll
+    const observer = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('show'); } });
+    }, { threshold:.1 });
+    document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+    // Contact form basic validation + optimistic UX
+    const form = document.getElementById('contactForm');
+    const status = document.getElementById('formStatus');
+    form.addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      status.textContent = '';
+
+      if(!form.checkValidity()){
+        status.textContent = 'Please fill in the required fields.';
+        status.style.color = getComputedStyle(document.documentElement).getPropertyValue('--error');
+        form.reportValidity();
+        return;
+      }
+
+      const data = new FormData(form);
+      status.textContent = 'Sending…';
+
+      try{
+        const res = await fetch(form.action, { method: 'POST', body: data, headers: { 'Accept':'application/json' } });
+        if(res.ok){
+          status.textContent = 'Thanks! We will get back to you within one business day.';
+          status.style.color = getComputedStyle(document.documentElement).getPropertyValue('--success');
+          form.reset();
+        }else{
+          throw new Error('Network response was not ok');
+        }
+      }catch(err){
+        status.textContent = 'Something went wrong. Please email hello@example.com.';
+        status.style.color = getComputedStyle(document.documentElement).getPropertyValue('--error');
+      }
+    });
+
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+
+  <!-- Analytics placeholder: paste your GA4 / Plausible / Fathom script here -->
+</body>
+</html>
